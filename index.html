@@ -586,8 +586,9 @@ b.addEventListener("click",function(e){e.preventDefault();e.stopImmediatePropaga
 </script>
 <script>
 (function(){var b=document.getElementById("copyaddr"),m=document.getElementById("copymsg"),A="1048 Shellcracker Drive, Leesville, SC 29070";
-b.addEventListener("click",function(){function fb(){m.textContent=A}
-try{navigator.clipboard.writeText(A).then(function(){m.textContent="Copied!";setTimeout(function(){m.textContent=""},2500)},fb)}catch(e){fb()}});})();
+function ok(){m.textContent="Copied!";setTimeout(function(){m.textContent=""},2500)}
+function old(){var t=document.createElement("textarea");t.value=A;t.setAttribute("readonly","");t.style.cssText="position:fixed;top:0;left:0;opacity:0;font-size:16px";document.body.appendChild(t);t.focus();t.select();t.setSelectionRange(0,A.length);var r=false;try{r=document.execCommand("copy")}catch(e){}document.body.removeChild(t);if(r)ok();else m.textContent=A}
+b.addEventListener("click",function(){try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(A).then(ok,old)}else old()}catch(e){old()}});})();
 </script>
 <script>
 (function(){var links=[].slice.call(document.querySelectorAll(".navgrid a"));var nav=document.querySelector("nav");
