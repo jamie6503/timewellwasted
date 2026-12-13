@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3d0006">
+<link rel="icon" href="/favicon.png"><title>Boat route map · Time Well Wasted</title>
+<style>html,body{margin:0;height:100%;background:#0b0b0c;font-family:-apple-system,system-ui,sans-serif}
+.bar{display:flex;align-items:center;gap:10px;height:48px;padding:0 12px;background:#3d0006;color:#fff}
+.bar a{color:#fff;font-weight:700;text-decoration:none;font-size:16px}.bar span{font-size:14px;opacity:.85;margin-left:auto}
+iframe{display:block;border:0;width:100%;height:calc(100% - 48px)}</style></head>
+<body><div class="bar"><a href="/">&larr; Back to the guide</a><span>Tap the &#9776; icon to see layers</span></div>
+<iframe id="m" title="Boat route map" allowfullscreen></iframe>
+<script>var mid=new URLSearchParams(location.search).get("mid")||"";
+if(/^[\w-]{10,60}$/.test(mid)){document.getElementById("m").src="https://www.google.com/maps/d/embed?mid="+mid}
+else{location.replace("/")}</script>
+</body></html>
