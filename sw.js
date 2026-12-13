@@ -1,5 +1,5 @@
 // Offline support. Version changes every time the guide changes.
-const V = "tww-422bfe6faa";
+const V = "tww-53383810e8";
 const FILES = ["/", "/index.html", "/manifest.webmanifest", "/favicon.png", "/apple-touch-icon.png", "/icon-192.png", "/icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k))))); self.clients.claim(); });
