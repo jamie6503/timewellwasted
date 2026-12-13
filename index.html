@@ -555,7 +555,7 @@ if(seen()){openMap(url);return}
 ok.href=url;ok.target="_blank";
 ov.style.display="block";document.body.style.overflow="hidden";ok.focus();
 }
-[].forEach.call(document.querySelectorAll('a[href*="google.com/maps/d/viewer"],a[href^="/map.html"]'),function(a){
+[].forEach.call(document.querySelectorAll('a[href*="google.com/maps/d/viewer"],a[href*="/map.html?mid="]'),function(a){
 a.setAttribute("data-href",a.getAttribute("href"));a.removeAttribute("href");
 a.setAttribute("role","link");a.setAttribute("tabindex","0");
 a.addEventListener("click",function(e){e.preventDefault();activate(a)});
