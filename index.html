@@ -611,6 +611,7 @@ var miss="If your phone didn't start the call, dial "+n+".";
 try{navigator.clipboard.writeText(n).then(function(){show("Number copied: "+n+". If your phone didn't start the call, paste it into your phone app.")},function(){show(miss)})}catch(err){show(miss)}
 },true);})();
 </script>
+<script>/* outside links open in a new tab */[].forEach.call(document.querySelectorAll('a[href^="http"]'),function(a){if(a.hostname!==location.hostname){a.target="_blank";a.rel="noopener"}});</script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js')}</script>
 </body>
 </html>
