@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: one calm column, sticky section chips, cards that open and close. Lake teal with a life-ring orange for safety. */
+/* One column, sticky two-row menu, cards that open and close. Garnet and black. */
 :root{--bg:#0b0b0c;--card:#171415;--ink:#f3eeee;--muted:#ab9fa1;--lake:#e0707f;--garnet:#73000a;--ring:#c0394f;--ring-soft:#2a0d12;--line:#33252a;
 --display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"Source Sans 3","Segoe UI",Arial,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
@@ -175,7 +175,6 @@ section>h2{font-size:28px;margin-bottom:6px}
 .card p{margin:6px 0}
 .card ul{margin:6px 0 0;padding-left:22px}
 .card li{margin:4px 0}
-.tbd{background:#4a3c0a;color:#ffe58a;border-radius:4px;padding:0 6px;font-size:.9em;font-weight:600}
 details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:10px}
 summary{cursor:pointer;padding:14px 18px;font-weight:600;font-family:var(--display);font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:12px}
 summary::-webkit-details-marker{display:none}
@@ -432,10 +431,6 @@ details .body ul{padding-left:22px}
 <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;origin=1048+Shellcracker+Drive+Batesburg-Leesville+SC&amp;destination=Novant+Health+Urgent+Care+815+Hwy+378+W+Lexington+SC&amp;travelmode=driving" rel="noopener">Directions</a>
 </div>
 </div>
-<div class="card">
-<h3>Locked out?</h3>
-<p>Message us through Airbnb or VRBO, or call the number above.</p>
-</div>
 </section>
 
 <section id="photos">
@@ -510,14 +505,29 @@ var nav=document.querySelector("nav");var off=nav?nav.offsetHeight+8:0;
 window.scrollTo({top:el.getBoundingClientRect().top+window.pageYOffset-off,behavior:smooth?"smooth":"auto"});
 return true;
 }
+// "Nearby" lists: only one open at a time
+var drops=["groceries","pharmacy","ramps","gas","marinas","todo"];
+function setDrop(id,open){var el=document.getElementById(id);if(!el)return;el.hidden=!open;
+[].forEach.call(document.querySelectorAll('.tog[href="#'+id+'"]'),function(b){b.setAttribute("aria-expanded",open?"true":"false")});}
+function onlyDrop(id){drops.forEach(function(x){setDrop(x,x===id)})}
+// sections that sit inside a closed tap-to-open box
+var opens={arrive:"arrive-d",checkout:"checkout-d"};
+function prep(id){
+if(drops.indexOf(id)>=0)onlyDrop(id);
+var d=opens[id]&&document.getElementById(opens[id]);if(d)d.open=true;
+}
 document.addEventListener("click",function(e){
 var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
 var id=a.getAttribute("href").slice(1);
+if(a.classList.contains("tog")&&drops.indexOf(id)>=0){e.preventDefault();
+if(document.getElementById(id).hidden)onlyDrop(id);else setDrop(id,false);return;}
+prep(id);
 if(go(id,true))e.preventDefault();
 });
 function start(){
 var id=location.hash.slice(1);
 if(id){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+prep(id);
 if(!go(id,false))window.scrollTo(0,0);
 }
 if(document.readyState==="complete")start();else window.addEventListener("load",start);
@@ -558,33 +568,13 @@ if(seen()){openMap(url);return}
 ok.href=url;ok.target="_blank";
 ov.style.display="block";document.body.style.overflow="hidden";ok.focus();
 }
-[].forEach.call(document.querySelectorAll('a[href*="google.com/maps/d/viewer"],a[href*="/map.html?mid="]'),function(a){
+[].forEach.call(document.querySelectorAll('a[href*="/map.html?mid="]'),function(a){
 a.setAttribute("data-href",a.getAttribute("href"));a.removeAttribute("href");
 a.setAttribute("role","link");a.setAttribute("tabindex","0");
 a.addEventListener("click",function(e){e.preventDefault();activate(a)});
 a.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();activate(a)}});
 });
 })();
-</script>
-<script>
-(function(){
-var ids=["groceries","pharmacy","ramps","gas","marinas","todo"];
-function set(id,open){var el=document.getElementById(id);if(!el)return;el.hidden=!open;
-[].forEach.call(document.querySelectorAll('.tog[href="#'+id+'"]'),function(b){b.setAttribute("aria-expanded",open?"true":"false")});}
-function only(id){ids.forEach(function(x){set(x,x===id)})}
-document.addEventListener("click",function(e){
-var a=e.target.closest&&e.target.closest("a[href^='#']");if(!a)return;
-var id=a.getAttribute("href").slice(1);if(ids.indexOf(id)<0)return;
-var el=document.getElementById(id);
-if(a.classList.contains("tog")){e.preventDefault();e.stopImmediatePropagation();
-if(el.hidden){only(id)}else{set(id,false)}return;}
-only(id);
-},true);
-var h=location.hash.slice(1);if(ids.indexOf(h)>=0)only(h);
-})();
-</script>
-<script>
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var m={"#rules":"rules-list","#arrive":"arrive-d","#checkout":"checkout-d"}[a.getAttribute("href")];var d=m&&document.getElementById(m);if(d)d.open=true;},true);
 </script>
 <a href="#top" id="totop" aria-label="Back to the top" style="position:fixed;right:14px;bottom:18px;z-index:20;display:none;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--garnet);color:#fff;text-decoration:none;font-size:22px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.5);border:1px solid #a3001a">&#8593;</a>
 <script>
